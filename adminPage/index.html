@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Blue Shield Security</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Admin Header -->
+        <header class="admin-header">
+            <div class="admin-header-content">
+                <h1>BlueShieldSec Admin</h1>
+                <nav class="admin-nav">
+                    <button id="btn-articles" class="nav-btn active">Articles</button>
+                    <button id="btn-resources" class="nav-btn">Resources</button>
+                    <button id="btn-deleted" class="nav-btn">Deleted Articles</button>
+                    <button id="btn-deleted-resources" class="nav-btn">Deleted Resources</button>
+                </nav>
+                <div class="admin-actions">
+                    <button id="btn-new-article" class="btn-primary">New Article</button>
+                    <button id="btn-new-resource" class="btn-primary" style="display: none;">New Resource</button>
+                    <button id="btn-logout" class="btn-logout">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="admin-main">
+            <!-- Articles List View -->
+            <section id="articles-list" class="section-view">
+                <h2>Article Management</h2>
+                <div class="search-bar">
+                    <input type="text" id="search-articles" placeholder="Search articles...">
+                </div>
+                <div id="articles-container" class="articles-grid">
+                    <!-- Articles will be loaded here -->
+                    <div class="loading">Loading articles...</div>
+                </div>
+            </section>
+
+            <!-- Recently Deleted Articles View -->
+            <section id="deleted-list" class="section-view hidden">
+                <h2>Recently Deleted Articles</h2>
+                <p class="info-text">Articles are automatically purged after 14 days</p>
+                <button id="btn-purge-all" class="btn-danger">Purge Expired</button>
+                <div id="deleted-container" class="articles-grid">
+                    <!-- Deleted articles will be loaded here -->
+                    <div class="loading">Loading deleted articles...</div>
+                </div>
+            </section>
+
+            <!-- Resources List View -->
+            <section id="resources-list" class="section-view hidden">
+                <h2>Resource Management</h2>
+                <div class="search-bar">
+                    <input type="text" id="search-resources" placeholder="Search resources...">
+                </div>
+                <div id="resources-container" class="resources-grid">
+                    <!-- Resources will be loaded here -->
+                    <div class="loading">Loading resources...</div>
+                </div>
+            </section>
+
+            <!-- Deleted Resources View -->
+            <section id="deleted-resources-list" class="section-view hidden">
+                <h2>Recently Deleted Resources</h2>
+                <p class="info-text">Resources are automatically purged after 14 days</p>
+                <button id="btn-purge-all-resources" class="btn-danger">Purge Expired</button>
+                <div id="deleted-resources-container" class="resources-grid">
+                    <!-- Deleted resources will be loaded here -->
+                    <div class="loading">Loading deleted resources...</div>
+                </div>
+            </section>
+
+
+            
+
+            <!-- Article Editor View -->
+            <section id="article-editor" class="section-view hidden">
+                <div class="editor-header">
+                    <h2 id="editor-title">New Article</h2>
+                    <div class="editor-actions">
+                        <button id="btn-cancel-edit" class="btn-secondary">Cancel</button>
+                        <button id="btn-save-article" class="btn-primary">Save Article</button>
+                    </div>
+                </div>
+                <form id="article-form">
+                    <input type="hidden" id="article-id">
+                    <div class="form-group">
+                        <label for="article-title">Title</label>
+                        <input type="text" id="article-title" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="article-author">Author</label>
+                        <input type="text" id="article-author" name="author" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="article-thumbnail">Thumbnail URL</label>
+                        <input type="text" id="article-thumbnail" name="thumbnailUrl">
+                        <div class="thumbnail-preview" id="thumbnail-preview"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="article-content">Content (HTML allowed)</label>
+                        <textarea id="article-content" name="content" rows="15"></textarea>
+                        <div class="content-help">
+                            <p>Use HTML tags to format your content. Common tags:</p>
+                            <ul>
+                                <li><code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code>, <code>&lt;h3&gt;</code> - Headings</li>
+                                <li><code>&lt;p&gt;</code> - Paragraph</li>
+                                <li><code>&lt;b&gt;</code> or <code>&lt;strong&gt;</code> - Bold text</li>
+                                <li><code>&lt;i&gt;</code> or <code>&lt;em&gt;</code> - Italic text</li>
+                                <li><code>&lt;a href="URL"&gt;</code> - Link</li>
+                                <li><code>&lt;img src="URL" alt="Text"&gt;</code> - Image</li>
+                                <li><code>&lt;ul&gt;</code> and <code>&lt;li&gt;</code> - Bullet list</li>
+                            </ul>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+
+
+            <!-- Resource Editor View -->
+            <section id="resource-editor" class="section-view hidden">
+                <div class="editor-header">
+                    <h2 id="resource-editor-title">New Resource</h2>
+                    <div class="editor-actions">
+                        <button id="btn-cancel-resource-edit" class="btn-secondary">Cancel</button>
+                        <button id="btn-save-resource" class="btn-primary">Save Resource</button>
+                    </div>
+                </div>
+                <form id="resource-form">
+                    <input type="hidden" id="resource-id">
+                    <div class="form-group">
+                        <label for="resource-title">Title</label>
+                        <input type="text" id="resource-title" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="resource-description">Description</label>
+                        <textarea id="resource-description" name="description" rows="5" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="resource-download-url">Download URL</label>
+                        <input type="text" id="resource-download-url" name="downloadUrl" required>
+                        <small>Direct link to the downloadable file (e.g., https://example.com/files/resource.pdf)</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="resource-image-url">Image URL (Optional)</label>
+                        <input type="text" id="resource-image-url" name="imageUrl">
+                        <small>Optional background image URL. If left empty, a colored pattern will be used.</small>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content">
+            <h3>Confirm Action</h3>
+            <p id="confirm-message">Are you sure you want to proceed?</p>
+            <div class="modal-actions">
+                <button id="btn-cancel-action" class="btn-secondary">Cancel</button>
+                <button id="btn-confirm-action" class="btn-danger">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
